@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'app.sparta.fitness'
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = 'app.sparta.fitness'
+        minSdk = 24
+        targetSdk = 34
+        // the GitHub workflow passes -PversionCode=<run number>, so every new APK installs over the old one
+        versionCode = (project.findProperty('versionCode') ?: '1').toString().toInteger()
+        versionName = '1.0'
+    }
+
+    // One fixed key for every build, so a newer APK can be installed over an older one.
+    // The key is public (it sits in this repository): fine for personal use, not for a store release.
+    signingConfigs {
+        sparta {
+            storeFile = file('sparta-debug.keystore')
+            storePassword = 'android'
+            keyAlias = 'sparta'
+            keyPassword = 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.sparta
+        }
+        release {
+            signingConfig = signingConfigs.sparta
+            minifyEnabled = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Sparta.Base" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/sparta_bg</item>
+        <item name="android:statusBarColor">@color/sparta_bg</item>
+        <item name="android:navigationBarColor">@color/sparta_bg</item>
+    </style>
+    <style name="Theme.Sparta" parent="Theme.Sparta.Base" />
+</resources>

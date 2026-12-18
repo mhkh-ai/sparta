@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Sparta" parent="Theme.Sparta.Base">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
